@@ -13,6 +13,9 @@ mkdir -p ~/.local/share/icons/hicolor/symbolic/apps
 cp -a "$HERE"/icons/hicolor/symbolic/apps/*.svg ~/.local/share/icons/hicolor/symbolic/apps/
 gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor 2>/dev/null || true
 
+echo "==> Overlay icon theme (Adwaita charging battery icons on top of Tela-nord-dark)"
+cp -a "$HERE/icons/Tela-nord-dark-custom" ~/.local/share/icons/
+
 echo "==> GNOME + extension settings"
 dconf load /org/gnome/shell/extensions/ < "$HERE/dconf/shell-extensions.ini"
 dconf load /org/gnome/shell/            < "$HERE/dconf/shell.ini"

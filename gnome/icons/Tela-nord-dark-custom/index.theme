@@ -1,0 +1,12 @@
+[Icon Theme]
+Name=Tela nord dark (custom battery)
+Comment=Tela-nord-dark with Adwaita charging battery icons
+Inherits=Tela-nord-dark,hicolor,Adwaita
+Directories=symbolic/status
+
+[symbolic/status]
+Size=16
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Status
