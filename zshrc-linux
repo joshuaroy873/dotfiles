@@ -15,8 +15,7 @@ alias da='date "+%Y-%m-%d %A %T %Z"'
 alias cls='clear'
 
 # Fedora maintenance
-alias sdu='sudo dnf upgrade --refresh && flatpak update'
-alias sda='sudo dnf autoremove'
+alias sdu='sudo dnf upgrade --refresh && sudo dnf autoremove && flatpak update'
 
 # Safer file operations
 alias cp='cp -i'
@@ -75,9 +74,24 @@ export PATH="/home/joshuaroy873/.local/bin:$PATH"
 export EDITOR="micro"
 export VISUAL="micro"
 
-# fnm
-FNM_PATH="/home/joshuaroy873/.local/share/fnm"
-if [ -d "$FNM_PATH" ]; then
-  export PATH="$FNM_PATH:$PATH"
-  eval "$(fnm env --shell zsh)"
-fi
+# # fnm
+# FNM_PATH="/home/joshuaroy873/.local/share/fnm"
+# if [ -d "$FNM_PATH" ]; then
+#   export PATH="$FNM_PATH:$PATH"
+#   eval "$(fnm env --shell zsh)"
+# fi
+# 
+# # bun completions
+# [ -s "/home/joshuaroy873/.bun/_bun" ] && source "/home/joshuaroy873/.bun/_bun"
+# 
+# # bun
+# export BUN_INSTALL="$HOME/.bun"
+# export PATH="$BUN_INSTALL/bin:$PATH"
+# export PATH="$HOME/.bun/bin:$PATH"
+
+# convo shell integration
+eval "$(convo init zsh)"
+
+# opencode
+export PATH=/home/joshuaroy873/.opencode/bin:$PATH
+export GHIDRA_INSTALL_DIR="/opt/ghidra"

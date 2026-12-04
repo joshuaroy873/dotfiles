@@ -2235,9 +2235,3 @@ StScrollBar {
   border-radius: 0;
 }
 
-/* monochrome notification badge on App Icons Taskbar */
-#panel .azTaskbar-notification-badge {
-  color: #2e3440;
-  background-color: #d8dee9;
-  border-color: transparent;
-}

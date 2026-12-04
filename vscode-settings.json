@@ -1,15 +1,23 @@
 {
-    "workbench.layoutControl.enabled": false,
-    "workbench.productIconTheme": "material-product-icons",
-    "workbench.colorTheme": "One Dark Pro Darker",
-    "workbench.iconTheme": "material-icon-theme",
     "workbench.startupEditor": "none",
-    "editor.fontFamily": "'JetBrainsMono Nerd Font', 'JetBrains Mono', Menlo, Monaco, 'Courier New', monospace",
-    "editor.fontLigatures": true,
-    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font'",
-    "scm.inputFontFamily": "'JetBrainsMono Nerd Font'",
-    "debug.console.fontFamily": "'JetBrainsMono Nerd Font'",
-    "markdown.preview.fontFamily": "'JetBrains Mono', sans-serif",
+    "workbench.activityBar.location": "top",
+    "chat.titleBar.openInAgentsWindow.enabled": false,
+    "workbench.layoutControl.enabled": false,
+    "workbench.browser.showInTitleBar": false,
+    "editor.fontSize": 13,
     "editor.wordWrap": "on",
-    "editor.cursorSmoothCaretAnimation": "on"
+    "chat.viewSessions.orientation": "stacked",
+    "git.enableSmartCommit": true,
+    "explorer.confirmDelete": false,
+    "jupyter.widgetScriptSources": [
+        "jsdelivr.com",
+        "unpkg.com"
+    ],
+    "window.restoreWindows": "none",
+    "claudeCode.hideOnboarding": true,
+    "claudeCode.preferredLocation": "panel",
+    "workbench.colorTheme": "Dark+",
+    "editor.fontFamily": "'JetBrainsMono Nerd Font', monospace",
+    "editor.fontLigatures": true,
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font'"
 }

@@ -7,6 +7,20 @@ My config files
 | `vscode-settings.json` | VS Code settings |
 | `logid.cfg` | Logitech mouse config (logiops) |
 | `gnome/` | GNOME top-bar setup (theme, extension settings, icons, shortcuts) |
+| `system/` | Laptop system tweaks: NVIDIA power, dnf, services, battery charging |
+
+## System tweaks (Dell Precision 5490, Fedora)
+
+`bash system/apply.sh` (needs sudo, reboot afterwards) applies:
+- `nvidia-pm.conf` → `/etc/modprobe.d/`: NVIDIA S0ix (lower battery drain while suspended)
+  and runtime power management
+- `max_parallel_downloads=10` in `/etc/dnf/dnf.conf`
+- NordVPN daemon starts on demand only (socket kept, service disabled)
+- ModemManager and pcscd masked (no cellular modem; smart cards/YubiKey PIV not used).
+  Undo: `sudo systemctl unmask pcscd.socket pcscd.service ModemManager.service`
+- Battery charge mode `Adaptive`
+
+The VS Code settings live in `~/.config/Code/User/settings.json`; the shell config is `zshrc-linux` → `~/.zshrc`.
 
 ## GNOME top-bar setup (Fedora, GNOME 51)
 
