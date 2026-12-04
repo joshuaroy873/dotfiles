@@ -6,7 +6,7 @@ My config files
 | `zshrc-linux`, `zshrc-macos` | Shell config |
 | `vscode-settings.json` | VS Code settings |
 | `logid.cfg` | Logitech mouse config (logiops) |
-| `gnome/` | GNOME top-bar setup (theme, extension settings, icons, shortcuts) |
+| `gnome/` | GNOME top-bar setup (settings and a restore script) |
 | `system/` | Laptop system tweaks: NVIDIA power, dnf, services, battery charging |
 
 ## System tweaks (Dell Precision 5490, Fedora)
@@ -24,56 +24,33 @@ The VS Code settings live in `~/.config/Code/User/settings.json`; the shell conf
 
 ## GNOME top-bar setup (Fedora, GNOME 51)
 
-A polybar-style top bar: Nordic shell theme with custom CSS, Space Bar workspaces,
-App Icons Taskbar with monochrome icons, Vitals, ArcMenu, Just Perfection.
-Apps keep the default Adwaita look; only GNOME Shell is themed.
+A polybar-style top bar on every monitor, drawn by my extension
+[polarbar](https://github.com/joshuaroy873/polarbar) on top of the stock Nordic shell
+theme and stock Tela-nord icons. `gnome/` holds only what is mine:
 
-### What's in `gnome/`
-| Path | Contents |
+| File | Contents |
 |---|---|
-| `dconf/shell-extensions.ini` | Settings of all GNOME Shell extensions |
-| `dconf/shell.ini` | Enabled/disabled extensions, favorite apps |
-| `dconf/desktop-wm.ini` | Workspace count, keyboard shortcuts |
-| `dconf/mutter.ini` | Fixed (non-dynamic) workspaces |
-| `dconf/desktop-interface.ini` | Icon theme, clock format, color scheme, fonts |
-| `themes/Nordic-darker-v40/` | Shell theme. Custom CSS is appended at the end of `gnome-shell/gnome-shell.css` |
-| `icons/hicolor/symbolic/apps/` | Monochrome taskbar icons from [MoreWaita](https://github.com/somepaulo/MoreWaita) (GPL-3.0) |
-| `extensions.txt` | Extension IDs to install |
-| `restore.sh` | Applies everything above |
+| `gnome/dconf.ini` | Settings of the extensions I use, enabled extensions, theme/icon/font choice, 3 fixed workspaces, keyboard shortcuts |
+| `gnome/restore.sh` | Installs polarbar from its repo and loads `dconf.ini` |
 
 ### Restore on a fresh install
-1. Install the extensions in `gnome/extensions.txt` (Extension Manager, or `gext install <id>`
-   from `uv tool install gnome-extensions-cli`), plus:
+1. Install the pieces that are not stored here:
    ```bash
    sudo dnf install gnome-shell-extension-user-theme
+   # shell theme
+   mkdir -p ~/.themes && curl -fL https://github.com/EliverLara/Nordic/releases/latest/download/Nordic-darker-v40.tar.xz | tar -xJ -C ~/.themes
+   # icon theme
+   git clone --depth 1 https://github.com/vinceliuice/Tela-icon-theme /tmp/tela && /tmp/tela/install.sh -d ~/.local/share/icons nord
+   # font
+   mkdir -p ~/.local/share/fonts/JetBrainsMonoNF
+   curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz | tar -xJ -C ~/.local/share/fonts/JetBrainsMonoNF && fc-cache -f
    ```
-2. Install the large assets that are not stored here:
-   - **Tela-nord icon theme**:
-     ```bash
-     git clone --depth 1 https://github.com/vinceliuice/Tela-icon-theme /tmp/tela
-     /tmp/tela/install.sh -d ~/.local/share/icons nord
-     ```
-   - **JetBrainsMono Nerd Font**:
-     ```bash
-     mkdir -p ~/.local/share/fonts/JetBrainsMonoNF
-     curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
-       | tar -xJ -C ~/.local/share/fonts/JetBrainsMonoNF && fc-cache -f
-     ```
-3. Run the restore script, then log out and back in:
-   ```bash
-   bash gnome/restore.sh
-   ```
+2. Install these extensions (Extension Manager): ArcMenu, AppIndicator Support, Caffeine,
+   Clipboard Indicator, Just Perfection, Tiling Shell, Vitals.
+3. Run `bash gnome/restore.sh`, then log out and back in.
 
-### Update this backup after changing settings
-```bash
-cd ~/Documents/_repo/_temp/dotfiles/gnome
-dconf dump /org/gnome/shell/extensions/ | sed '/^recently-installed-apps=/d' > dconf/shell-extensions.ini
-dconf dump /org/gnome/desktop/wm/ > dconf/desktop-wm.ini
-dconf dump /org/gnome/mutter/ > dconf/mutter.ini
-rsync -a --delete ~/.themes/Nordic-darker-v40/ themes/Nordic-darker-v40/
-rsync -a ~/.local/share/icons/hicolor/symbolic/apps/ icons/hicolor/symbolic/apps/
-gnome-extensions list --enabled > extensions.txt
-```
+polarbar's own settings live in `~/.config/polarbar/config.json` (created with defaults
+on first run; documented in the polarbar repo). It is not stored here.
 
 ### Keyboard shortcuts (custom)
 | Keys | Action |
@@ -81,6 +58,5 @@ gnome-extensions list --enabled > extensions.txt
 | Shift+Alt+Left/Right | Switch workspace |
 | Ctrl+Alt+Left/Right | Move window to the workspace on the left/right |
 
-### Notes
-- This repo is public: only top-bar related settings are exported, not the full dconf database.
-- In `restore.sh`, `/org/gnome/desktop/interface/` only sets the keys listed in `dconf/desktop-interface.ini`.
+This repo is public: `dconf.ini` contains only the top-bar related settings, not the
+full dconf database.
